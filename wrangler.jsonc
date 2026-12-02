@@ -1,0 +1,30 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jitool",
+  "compatibility_date": "2026-11-01",
+  "main": "src/worker.js",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // 只有 /api/* 先走 Worker，其余请求直接由静态资源响应
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jitool",
+      "database_id": "d02e500c-d519-46dd-b75e-f87f9603bd31"
+    }
+  ],
+  "vars": {
+    "SITE_URL": "https://jitool.stream"
+  }
+  // 密钥不要写在这里，用 `npx wrangler secret put STRIPE_SECRET_KEY` 设置：
+  //   STRIPE_SECRET_KEY       Stripe 密钥（sk_live_... / sk_test_...）
+  //   STRIPE_WEBHOOK_SECRET   Webhook 签名密钥（whsec_...）
+  //   STRIPE_PRICE_MONTHLY    月付价格 ID（price_...）
+  //   STRIPE_PRICE_YEARLY     年付价格 ID（price_...）
+  //   RESEND_API_KEY          发授权码邮件用（可选）
+  //   MAIL_FROM               发件人，如 "JI Tool <noreply@jitool.stream>"（可选）
+}
