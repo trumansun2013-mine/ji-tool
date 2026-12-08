@@ -13,7 +13,7 @@ const API = '/api/vault';
 const PBKDF2_ITERATIONS = 200000;
 const SALT = 'jitool-vault-v2';
 const MAX_FILE_BYTES = 50 * 1024 * 1024;
-const TURNSTILE_SITE_KEY = '0x4AAAAAAGkCU0i02IMF_18V';
+const TURNSTILE_SITE_KEY = '0x4AAAAAAGl4SIDNZXJ1SE65';
 
 let session = null; // { vaultId, authToken, encKey }
 let turnstileWidgetId = null;
