@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "jitool",
+  "compatibility_date": "2026-11-01",
+  "main": "src/worker.js",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    // 只有 /api/* 先走 Worker，其余请求直接由静态资源响应
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "jitool",
+      "database_id": "d02e500c-d519-46dd-b75e-f87f9603bd31"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "VAULT",
+      "bucket_name": "jitool-vault"
+    }
+  ],
+  "triggers": {
+    // 每天 03:00 UTC（北京时间 11:00）清理超过 5 天的文件
+    "crons": ["0 3 * * *"]
+  },
+  "vars": {
+    "SITE_URL": "https://jitool.stream"
+  }
+}
